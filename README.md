@@ -1,0 +1,2 @@
+# FACULTYHUB
+faculty managment system
