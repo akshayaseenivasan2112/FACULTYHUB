@@ -1,0 +1,21 @@
+from flask import Flask
+from backend.extensions import db
+from backend.models import User, FacultyProfile, Publication, Project, TeachingExperience, Education, Achievement
+app = Flask(__name__)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///facultyhub.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db.init_app(app)
+
+@app.route("/")
+def home():
+    return "Welcome to FacultyHub! Database connected successfully."
+
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
+        print("DATABASE LOCATION:", db.engine.url)
+        print("REGISTERED TABLES:", db.metadata.tables.keys())
+
+    app.run(debug=True)
