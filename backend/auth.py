@@ -1,6 +1,5 @@
 from flask import Blueprint, request, jsonify
-from werkzeug.security import generate_password_hash
-from werkzeug.security import check_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from backend.extensions import db
 from backend.models import User
 
@@ -15,13 +14,9 @@ def register():
     username = data.get("username")
     email = data.get("email")
     password = data.get("password")
-    role = data.get("role")
 
-    if not username or not email or not password or not role:
+    if not username or not email or not password:
         return jsonify({"message": "All fields are required"}), 400
-
-    if role not in ["faculty", "hod", "admin"]:
-        return jsonify({"message": "Invalid role"}), 400
 
     if User.query.filter_by(email=email).first():
         return jsonify({"message": "Email already registered"}), 409
@@ -30,13 +25,14 @@ def register():
         username=username,
         email=email,
         password_hash=generate_password_hash(password),
-        role=role
+        role="faculty"
     )
 
     db.session.add(new_user)
     db.session.commit()
 
     return jsonify({"message": "User registered successfully"}), 201
+
 
 @auth.route("/login", methods=["POST"])
 def login():
