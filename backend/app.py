@@ -6,6 +6,7 @@ from backend.models import User, FacultyProfile, Publication, Project, TeachingE
 app = Flask(__name__)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///facultyhub.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = "facultyhub-dev-secret-key"
 
 db.init_app(app)
