@@ -1,6 +1,7 @@
 from backend.auth import auth
 from backend.faculty import faculty
 from backend.publications import publications
+from backend.projects import projects
 from flask import Flask
 from backend.extensions import db
 from backend.models import User, FacultyProfile, Publication, Project, TeachingExperience, Education, Achievement
@@ -14,6 +15,7 @@ db.init_app(app)
 app.register_blueprint(auth, url_prefix="/api/auth")
 app.register_blueprint(faculty, url_prefix="/api/faculty")
 app.register_blueprint(publications, url_prefix="/api/publications")
+app.register_blueprint(projects, url_prefix="/api/projects")
 
 @app.route("/")
 def home():
