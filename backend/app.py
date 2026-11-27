@@ -1,3 +1,4 @@
+from backend.auth import auth
 from flask import Flask
 from backend.extensions import db
 from backend.models import User, FacultyProfile, Publication, Project, TeachingExperience, Education, Achievement
@@ -7,6 +8,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///facultyhub.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
+app.register_blueprint(auth, url_prefix="/api/auth")
 
 @app.route("/")
 def home():
