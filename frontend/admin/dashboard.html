@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - FacultyHub</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="faculty.html">Faculty</a>
+    <a href="users.html" id="usersLink">Users</a>
+    <a href="report.html">Report</a>
+    <span class="spacer"></span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+  <main>
+    <h1>Dashboard</h1>
+    <div id="message"></div>
+    <div class="cards">
+      <div class="card"><div>Total faculty</div><div class="number" id="total">0</div></div>
+      <div class="card"><div>Verified</div><div class="number" id="verified">0</div></div>
+      <div class="card"><div>Unverified</div><div class="number" id="unverified">0</div></div>
+    </div>
+    <div class="panel">
+      <h2>Faculty per department</h2>
+      <div id="departments"></div>
+    </div>
+  </main>
+  <script src="common.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* FacultyHub admin styles */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f9; color: #222; }
+nav { background: #1f3a5f; padding: 12px 20px; display: flex; gap: 16px; align-items: center; }
+nav a { color: #fff; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+nav .spacer { flex: 1; }
+nav button { background: #fff; border: 0; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+h1 { margin-top: 0; }
+.cards { display: flex; gap: 16px; flex-wrap: wrap; }
+.card { flex: 1; min-width: 180px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.card .number { font-size: 36px; font-weight: bold; }
+.panel { background: #fff; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.bar-label { width: 180px; }
+.bar-track { flex: 1; background: #e5e9f0; border-radius: 4px; }
+.bar-fill { background: #2f6fed; color: #fff; padding: 4px 8px; border-radius: 4px; min-width: 24px; font-size: 13px; }
+.message { padding: 10px; border-radius: 4px; margin-bottom: 12px; }
+.message.error { background: #fde2e2; color: #a40000; }
+.message.success { background: #dff5e1; color: #1b6b2a; }
