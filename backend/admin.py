@@ -21,6 +21,8 @@ def list_faculty():
             "qualifications": p.qualifications,
             "research_interests": p.research_interests,
             "subjects_handled": p.subjects_handled,
+            "is_verified": p.is_verified,
+
         }
         for p in profiles
     ]), 200
@@ -55,3 +57,18 @@ def create_user():
     db.session.commit()
 
     return jsonify({"message": f"{role} account created successfully"}), 201
+
+@admin.route("/faculty/<int:profile_id>/verify", methods=["PUT"])
+@role_required("admin", "hod")
+def verify_faculty(profile_id):
+    profile = FacultyProfile.query.get(profile_id)
+
+    if not profile:
+        return jsonify({"message": "Faculty profile not found"}), 404
+
+    data = request.get_json() or {}
+    profile.is_verified = bool(data.get("is_verified", True))
+    db.session.commit()
+
+    status = "verified" if profile.is_verified else "unverified"
+    return jsonify({"message": f"Profile marked as {status}"}), 200

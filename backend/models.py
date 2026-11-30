@@ -26,6 +26,7 @@ class FacultyProfile(db.Model):
     qualifications = db.Column(db.Text)
     research_interests = db.Column(db.Text)
     subjects_handled = db.Column(db.Text)
+    is_verified = db.Column(db.Boolean, default=False)
 class Publication(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
