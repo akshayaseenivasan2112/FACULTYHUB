@@ -19,3 +19,13 @@ h1 { margin-top: 0; }
 .message { padding: 10px; border-radius: 4px; margin-bottom: 12px; }
 .message.error { background: #fde2e2; color: #a40000; }
 .message.success { background: #dff5e1; color: #1b6b2a; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e5e9f0; text-align: left; }
+th { background: #eef2f8; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.filters input, .filters select { padding: 8px; border: 1px solid #c8d0dc; border-radius: 4px; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge.yes { background: #dff5e1; color: #1b6b2a; }
+.badge.no { background: #fde2e2; color: #a40000; }
+.row-btn { padding: 5px 10px; border: 0; border-radius: 4px; background: #2f6fed; color: #fff; cursor: pointer; }
+.row-btn.warn { background: #c0392b; }
