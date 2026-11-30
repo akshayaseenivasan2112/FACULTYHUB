@@ -33,3 +33,20 @@ th { background: #eef2f8; }
 .form-box label { display: block; margin-top: 12px; font-weight: bold; }
 .form-box input, .form-box select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #c8d0dc; border-radius: 4px; }
 .form-box button { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 4px; background: #2f6fed; color: #fff; cursor: pointer; }
+.report-controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.report-controls select { padding: 8px; border: 1px solid #c8d0dc; border-radius: 4px; min-width: 220px; }
+.report-controls button { padding: 8px 14px; border: 0; border-radius: 4px; background: #2f6fed; color: #fff; cursor: pointer; }
+.report-section h2 { border-bottom: 2px solid #1f3a5f; padding-bottom: 4px; }
+.report-section ul { padding-left: 20px; }
+.report-section li { margin-bottom: 6px; }
+.report-meta p { margin: 4px 0; }
+
+@media print {
+  nav, .no-print { display: none !important; }
+  body { background: #fff; }
+  main { max-width: none; margin: 0; padding: 0; }
+  .panel { box-shadow: none; padding: 0; margin-top: 12px; }
+  .report-section { page-break-inside: avoid; }
+  h1, h2 { page-break-after: avoid; }
+  li { page-break-inside: avoid; }
+}
