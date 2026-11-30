@@ -29,3 +29,7 @@ th { background: #eef2f8; }
 .badge.no { background: #fde2e2; color: #a40000; }
 .row-btn { padding: 5px 10px; border: 0; border-radius: 4px; background: #2f6fed; color: #fff; cursor: pointer; }
 .row-btn.warn { background: #c0392b; }
+.form-box { max-width: 420px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.form-box label { display: block; margin-top: 12px; font-weight: bold; }
+.form-box input, .form-box select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #c8d0dc; border-radius: 4px; }
+.form-box button { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 4px; background: #2f6fed; color: #fff; cursor: pointer; }
