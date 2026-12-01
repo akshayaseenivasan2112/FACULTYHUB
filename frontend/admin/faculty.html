@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faculty - FacultyHub Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="faculty.html">Faculty</a>
+    <a href="users.html" id="usersLink">Users</a>
+    <a href="report.html">Report</a>
+    <span class="spacer"></span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+  <main>
+    <h1>Faculty</h1>
+    <div id="message"></div>
+    <div class="filters">
+      <input type="text" id="search" placeholder="Search by name...">
+      <select id="deptFilter"><option value="">All departments</option></select>
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="verified">Verified</option>
+        <option value="unverified">Unverified</option>
+      </select>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Designation</th><th>Department</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="common.js"></script>
+  <script src="faculty.js"></script>
+</body>
+</html>
