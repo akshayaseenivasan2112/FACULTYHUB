@@ -1,3 +1,7 @@
+import os
+from flask import Flask, send_from_directory
+from backend.extensions import db
+from backend.models import User, FacultyProfile, Publication, Project, TeachingExperience, Education, Achievement
 from backend.auth import auth
 from backend.faculty import faculty
 from backend.publications import publications
@@ -6,9 +10,7 @@ from backend.education import education
 from backend.teaching import teaching
 from backend.achievements import achievements
 from backend.admin import admin
-from flask import Flask
-from backend.extensions import db
-from backend.models import User, FacultyProfile, Publication, Project, TeachingExperience, Education, Achievement
+
 app = Flask(__name__)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///facultyhub.db"
@@ -25,9 +27,21 @@ app.register_blueprint(teaching, url_prefix="/api/teaching")
 app.register_blueprint(achievements, url_prefix="/api/achievements")
 app.register_blueprint(admin, url_prefix="/api/admin")
 
+FRONTEND_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend"
+)
+
+
 @app.route("/")
 def home():
     return "Welcome to FacultyHub! Database connected successfully."
+
+
+@app.route("/app/", defaults={"path": "index.html"})
+@app.route("/app/<path:path>")
+def serve_frontend(path):
+    return send_from_directory(FRONTEND_DIR, path)
+
 
 if __name__ == "__main__":
     with app.app_context():
