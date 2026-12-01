@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Sign in – FacultyHub</title>
+</head>
+<body>
+<main class="auth">
+  <section class="auth-brand">
+    <div class="brand-row"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>FacultyHub</div>
+    <div>
+      <h1>Your academic record, always current.</h1>
+      <p>Keep your profile, publications, projects, education, teaching experience and achievements in one place.</p>
+    </div>
+    <p>Smart Faculty Profile Maintenance System</p>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h2>Sign in</h2>
+      <p class="sub">Use the email and password you registered with.</p>
+      <div id="formAlert" class="alert hidden" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="name@college.edu">
+          <p class="field-error" id="emailError"></p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input class="input" id="password" type="password" autocomplete="current-password">
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show or hide password">Show</button>
+          </div>
+          <p class="field-error" id="passwordError"></p>
+        </div>
+        <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Sign in</button>
+      </form>
+      <p class="auth-alt">New faculty member? <a href="register.html">Create an account</a></p>
+    </div>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

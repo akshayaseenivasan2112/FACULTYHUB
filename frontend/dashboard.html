@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Dashboard – FacultyHub</title>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="scrim hidden" id="scrim"></div>
+<div class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <h2 id="pageTitle">Dashboard</h2>
+    <div class="user-chip">
+      <span class="avatar" id="userAvatar">?</span>
+      <div class="user-meta"><strong id="userName">…</strong><span id="userRole"></span></div>
+    </div>
+    <button class="btn btn-secondary btn-sm" id="logoutBtn">Log out</button>
+  </header>
+  <main class="content">
+    <div class="page-head">
+      <h1 id="welcome">Welcome</h1>
+      <p>Here is a snapshot of your faculty record.</p>
+    </div>
+    <div id="noProfileAlert" class="alert alert-info hidden">You have not created your profile yet. <a href="profile.html">Create it now</a> to unlock the sections below.</div>
+    <section class="tiles" aria-label="Record summary">
+      <a class="tile" href="publications.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="count" id="count-publications">…</span><span class="label">Publications</span></a>
+      <a class="tile" href="projects.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="count" id="count-projects">…</span><span class="label">Projects</span></a>
+      <a class="tile" href="education.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span class="count" id="count-education">…</span><span class="label">Education</span></a>
+      <a class="tile" href="teaching.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1"/><path d="M8 21l4-6 4 6"/></svg><span class="count" id="count-teaching">…</span><span class="label">Teaching roles</span></a>
+      <a class="tile" href="achievements.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span class="count" id="count-achievements">…</span><span class="label">Achievements</span></a>
+    </section>
+    <div class="split">
+      <section class="card">
+        <div class="card-head"><h3>Profile summary</h3><a class="btn btn-secondary btn-sm" id="editProfileBtn" href="profile.html">Edit profile</a></div>
+        <div id="profileBody"><div class="loading-box"><span class="spinner"></span>Loading your profile…</div></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h3>Quick actions</h3></div>
+        <div class="quick">
+          <a class="btn btn-secondary" href="publications.html">Add a publication</a>
+          <a class="btn btn-secondary" href="projects.html">Add a project</a>
+          <a class="btn btn-secondary" href="education.html">Add education</a>
+          <a class="btn btn-secondary" href="teaching.html">Add teaching experience</a>
+          <a class="btn btn-secondary" href="achievements.html">Add an achievement</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
