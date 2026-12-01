@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>My profile – FacultyHub</title>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="scrim hidden" id="scrim"></div>
+<div class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <h2 id="pageTitle">My profile</h2>
+    <div class="user-chip">
+      <span class="avatar" id="userAvatar">?</span>
+      <div class="user-meta"><strong id="userName">…</strong><span id="userRole"></span></div>
+    </div>
+    <button class="btn btn-secondary btn-sm" id="logoutBtn">Log out</button>
+  </header>
+  <main class="content">
+    <div class="page-head">
+      <h1 id="heading">My profile</h1>
+      <p id="subheading">Your details as they appear in your faculty record.</p>
+    </div>
+    <div id="loading" class="loading-box"><span class="spinner"></span>Loading your profile…</div>
+    <section class="card hidden" id="formCard" style="max-width:760px">
+      <div id="formAlert" class="alert hidden" role="alert"></div>
+      <form id="profileForm" novalidate>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="full_name">Full name <span class="req">*</span></label>
+            <input class="input" id="full_name" type="text" autocomplete="name">
+            <p class="field-error" id="full_nameError"></p>
+          </div>
+          <div class="field">
+            <label for="designation">Designation</label>
+            <input class="input" id="designation" type="text" placeholder="e.g. Assistant Professor">
+          </div>
+          <div class="field">
+            <label for="department">Department</label>
+            <input class="input" id="department" type="text" placeholder="e.g. Computer Science">
+          </div>
+          <div class="field full">
+            <label for="qualifications">Qualifications</label>
+            <textarea class="input" id="qualifications"></textarea>
+          </div>
+          <div class="field full">
+            <label for="research_interests">Research interests</label>
+            <textarea class="input" id="research_interests"></textarea>
+          </div>
+          <div class="field full">
+            <label for="subjects_handled">Subjects handled</label>
+            <textarea class="input" id="subjects_handled"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="saveBtn" type="submit">Save profile</button>
+          <a class="btn btn-secondary" href="dashboard.html">Back to dashboard</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>
