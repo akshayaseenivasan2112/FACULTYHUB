@@ -1,106 +1,93 @@
-// Set to false once Akshaya's backend is serving /app/ and you are logged in
-const USE_MOCK = true;
-
-let faculty = [
-  { id: 1, user_id: 11, full_name: "Dr. A", designation: "Professor", department: "CSE", is_verified: true },
-  { id: 2, user_id: 12, full_name: "Dr. B", designation: "Assistant Professor", department: "CSE", is_verified: false },
-  { id: 3, user_id: 13, full_name: "Dr. C", designation: "Associate Professor", department: "ECE", is_verified: true },
-  { id: 4, user_id: 14, full_name: "Dr. D", designation: "Professor", department: "Mechanical", is_verified: false }
-];
+let faculty = [];
 
 async function loadFaculty() {
   try {
-    if (!USE_MOCK) {
-      const user = await requireAdminUser();
-      if (!user) return;
-      if (user.role !== "admin") {
-        document.getElementById("usersLink").style.display = "none";
-      }
-      faculty = await api("/api/admin/faculty");
+    const user = await requireAdminUser();
+    if (!user) return;
+    if (user.role !== "admin") {
+      document.getElementById("usersLink").style.display = "none";
+      document.getElementById("manageDepartmentsLink").style.display = "none";
     }
+    faculty = await api("/api/admin/faculty");
     fillDepartmentFilter();
     render();
-  } catch (e) {
-    showMessage(e.message, true);
+  } catch (error) {
+    showMessage(error.message, true);
   }
 }
 
 function fillDepartmentFilter() {
   const select = document.getElementById("deptFilter");
-  const departments = [...new Set(faculty.map(f => f.department || "Unknown"))].sort();
-  departments.forEach(d => {
-    const option = document.createElement("option");
-    option.value = d;
-    option.textContent = d;
-    select.appendChild(option);
-  });
+  [...new Set(faculty.map((item) => item.department).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b))
+    .forEach((value) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
 }
 
 function render() {
-  const text = document.getElementById("search").value.toLowerCase();
-  const dept = document.getElementById("deptFilter").value;
+  const text = document.getElementById("search").value.trim().toLowerCase();
+  const department = document.getElementById("deptFilter").value;
   const status = document.getElementById("statusFilter").value;
-
-  const shown = faculty.filter(f => {
-    const name = (f.full_name || "").toLowerCase();
-    const d = f.department || "Unknown";
-    if (text && !name.includes(text)) return false;
-    if (dept && d !== dept) return false;
-    if (status === "verified" && !f.is_verified) return false;
-    if (status === "unverified" && f.is_verified) return false;
+  const shown = faculty.filter((item) => {
+    if (text && !(item.full_name || "").toLowerCase().includes(text)) return false;
+    if (department && item.department !== department) return false;
+    if (status === "verified" && !item.is_verified) return false;
+    if (status === "unverified" && item.is_verified) return false;
     return true;
   });
-
   const body = document.getElementById("rows");
   body.innerHTML = "";
-  if (shown.length === 0) {
-    body.innerHTML = '<tr><td colspan="5">No faculty found.</td></tr>';
+  if (!shown.length) {
+    body.innerHTML = '<tr><td colspan="6">No faculty found.</td></tr>';
     return;
   }
-
-  shown.forEach(f => {
-    const tr = document.createElement("tr");
-    tr.innerHTML =
-      "<td></td><td></td><td></td>" +
-      '<td><span class="badge"></span></td>' +
-      '<td><button class="row-btn"></button></td>';
-    const cells = tr.querySelectorAll("td");
-    cells[0].textContent = f.full_name || "";
-    cells[1].textContent = f.designation || "";
-    cells[2].textContent = f.department || "";
-
-    const badge = tr.querySelector(".badge");
-    badge.textContent = f.is_verified ? "Verified" : "Unverified";
-    badge.classList.add(f.is_verified ? "yes" : "no");
-
-    const btn = tr.querySelector("button");
-    btn.textContent = f.is_verified ? "Unverify" : "Verify";
-    if (f.is_verified) btn.classList.add("warn");
-    btn.onclick = () => toggleVerify(f);
-
-    body.appendChild(tr);
+  shown.forEach((item) => {
+    const row = document.createElement("tr");
+    const idCell = document.createElement("td");
+    idCell.textContent = item.faculty_id || "FH-" + String(item.id).padStart(4, "0");
+    const nameCell = document.createElement("td");
+    nameCell.textContent = item.full_name || "";
+    const designationCell = document.createElement("td");
+    designationCell.textContent = item.designation || "";
+    const departmentCell = document.createElement("td");
+    departmentCell.textContent = item.department || "";
+    const statusCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "badge " + (item.is_verified ? "yes" : "no");
+    badge.textContent = item.is_verified ? "Approved" : "Pending";
+    statusCell.appendChild(badge);
+    const actionCell = document.createElement("td");
+    const button = document.createElement("button");
+    button.className = "row-btn" + (item.is_verified ? " warn" : "");
+    button.textContent = item.is_verified ? "Reject" : "Approve";
+    button.addEventListener("click", () => toggleApproval(item));
+    actionCell.appendChild(button);
+    [idCell, nameCell, designationCell, departmentCell, statusCell, actionCell]
+      .forEach((cell) => row.appendChild(cell));
+    body.appendChild(row);
   });
 }
 
-async function toggleVerify(f) {
-  const newValue = !f.is_verified;
+async function toggleApproval(item) {
+  const nextValue = !item.is_verified;
   try {
-    if (!USE_MOCK) {
-      await api("/api/admin/faculty/" + f.id + "/verify", {
-        method: "PUT",
-        body: JSON.stringify({ is_verified: newValue })
-      });
-    }
-    f.is_verified = newValue;
-    showMessage(f.full_name + (newValue ? " verified." : " unverified."), false);
+    await api("/api/admin/faculty/" + item.id + "/verify", {
+      method: "PUT",
+      body: JSON.stringify({ is_verified: nextValue })
+    });
+    item.is_verified = nextValue;
+    showMessage(item.full_name + (nextValue ? " approved." : " marked for review."), false);
     render();
-  } catch (e) {
-    showMessage(e.message, true);
+  } catch (error) {
+    showMessage(error.message, true);
   }
 }
 
 document.getElementById("search").addEventListener("input", render);
 document.getElementById("deptFilter").addEventListener("change", render);
 document.getElementById("statusFilter").addEventListener("change", render);
-
 loadFaculty();

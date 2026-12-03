@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><title>Departments – FacultyHub</title>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside><div class="scrim hidden" id="scrim"></div>
+<div class="main">
+  <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><h2 id="pageTitle">Departments</h2><div class="user-chip"><span class="avatar" id="userAvatar">?</span><div class="user-meta"><strong id="userName">…</strong><span id="userRole"></span></div></div><button class="btn btn-secondary btn-sm" id="logoutBtn">Log out</button></header>
+  <main class="content">
+    <div class="page-head"><p class="eyebrow">ACADEMIC ORGANIZATION</p><h1>Departments</h1><p>Explore department leadership, faculty teams, and areas of expertise.</p></div>
+    <div id="departmentStatus" role="status"></div><section class="department-grid" id="departmentGrid"></section>
+  </main>
+</div>
+<script src="js/api.js"></script><script src="js/departments.js"></script>
+</body>
+</html>

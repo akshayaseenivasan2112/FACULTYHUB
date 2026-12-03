@@ -1,8 +1,10 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, session
 from werkzeug.security import generate_password_hash
+from sqlalchemy import false, func
 from backend.extensions import db
 from backend.models import (
     User,
+    Department,
     FacultyProfile,
     Publication,
     Project,
@@ -18,6 +20,7 @@ admin = Blueprint("admin", __name__)
 def profile_summary(p):
     return {
         "id": p.id,
+        "faculty_id": p.faculty_id or "FH-{:04d}".format(p.id),
         "user_id": p.user_id,
         "full_name": p.full_name,
         "designation": p.designation,
@@ -29,17 +32,27 @@ def profile_summary(p):
     }
 
 
+def scoped_profile_query():
+    query = FacultyProfile.query
+    if session.get("role") == "hod":
+        user = db.session.get(User, session["user_id"])
+        if not user or not user.department:
+            return query.filter(false())
+        query = query.filter_by(department=user.department)
+    return query
+
+
 @admin.route("/faculty", methods=["GET"])
 @role_required("admin", "hod")
 def list_faculty():
-    profiles = FacultyProfile.query.all()
+    profiles = scoped_profile_query().all()
     return jsonify([profile_summary(p) for p in profiles]), 200
 
 
 @admin.route("/faculty/<int:profile_id>", methods=["GET"])
 @role_required("admin", "hod")
 def faculty_detail(profile_id):
-    p = FacultyProfile.query.get(profile_id)
+    p = scoped_profile_query().filter_by(id=profile_id).first()
 
     if not p:
         return jsonify({"message": "Faculty profile not found"}), 404
@@ -119,12 +132,15 @@ def create_user():
     email = data.get("email")
     password = data.get("password")
     role = data.get("role")
+    department = (data.get("department") or "").strip()
 
     if not username or not email or not password or not role:
         return jsonify({"message": "All fields are required"}), 400
 
     if role not in ["hod", "admin"]:
         return jsonify({"message": "Role must be hod or admin"}), 400
+    if role == "hod" and not department:
+        return jsonify({"message": "Department is required for HOD accounts"}), 400
 
     if User.query.filter_by(email=email).first():
         return jsonify({"message": "Email already registered"}), 409
@@ -134,7 +150,10 @@ def create_user():
         email=email,
         password_hash=generate_password_hash(password),
         role=role,
+        department=department if role == "hod" else None,
     )
+    if role == "hod" and not Department.query.filter_by(name=department).first():
+        db.session.add(Department(name=department))
     db.session.add(user)
     db.session.commit()
 
@@ -144,7 +163,7 @@ def create_user():
 @admin.route("/faculty/<int:profile_id>/verify", methods=["PUT"])
 @role_required("admin", "hod")
 def verify_faculty(profile_id):
-    profile = FacultyProfile.query.get(profile_id)
+    profile = scoped_profile_query().filter_by(id=profile_id).first()
 
     if not profile:
         return jsonify({"message": "Faculty profile not found"}), 404
@@ -155,3 +174,119 @@ def verify_faculty(profile_id):
 
     status = "verified" if profile.is_verified else "unverified"
     return jsonify({"message": f"Profile marked as {status}"}), 200
+
+
+def department_to_dict(department):
+    head = db.session.get(FacultyProfile, department.head_faculty_id) if department.head_faculty_id else None
+    if head and head.department != department.name:
+        head = None
+    if not head:
+        profiles = FacultyProfile.query.filter_by(department=department.name).all()
+        profiles.sort(key=lambda profile: (
+            0 if (profile.designation or "").lower() == "professor" else 1,
+            profile.full_name.lower(),
+        ))
+        head = profiles[0] if profiles else None
+    return {
+        "id": department.id,
+        "name": department.name,
+        "description": department.description,
+        "head_faculty_id": head.id if head else None,
+        "faculty_count": FacultyProfile.query.filter_by(department=department.name).count(),
+        "head": {
+            "id": head.id,
+            "full_name": head.full_name,
+            "designation": head.designation,
+        } if head else None,
+    }
+
+
+def validate_department_head(head_id, department_name, previous_name=None):
+    if head_id in (None, ""):
+        return None
+    try:
+        profile_id = int(head_id)
+    except (TypeError, ValueError):
+        return False
+    profile = db.session.get(FacultyProfile, profile_id)
+    if not profile or profile.department not in (department_name, previous_name):
+        return False
+    return profile.id
+
+
+@admin.route("/departments", methods=["GET"])
+@role_required("admin")
+def list_departments():
+    departments = Department.query.order_by(Department.name.asc()).all()
+    return jsonify([department_to_dict(item) for item in departments]), 200
+
+
+@admin.route("/departments", methods=["POST"])
+@role_required("admin")
+def create_department():
+    data = request.get_json() or {}
+    name = (data.get("name") or "").strip()
+    description = (data.get("description") or "").strip()
+    if not name:
+        return jsonify({"message": "Department name is required"}), 400
+    if Department.query.filter(func.lower(Department.name) == name.lower()).first():
+        return jsonify({"message": "Department already exists"}), 409
+    head_id = validate_department_head(data.get("head_faculty_id"), name)
+    if head_id is False:
+        return jsonify({"message": "The selected faculty member must belong to this department"}), 400
+    department = Department(name=name, description=description or None, head_faculty_id=head_id)
+    db.session.add(department)
+    db.session.commit()
+    return jsonify(department_to_dict(department)), 201
+
+
+@admin.route("/departments/<int:department_id>", methods=["PUT"])
+@role_required("admin")
+def update_department(department_id):
+    department = db.session.get(Department, department_id)
+    if not department:
+        return jsonify({"message": "Department not found"}), 404
+    data = request.get_json() or {}
+    name = (data.get("name", department.name) or "").strip()
+    if not name:
+        return jsonify({"message": "Department name is required"}), 400
+    duplicate = Department.query.filter(
+        func.lower(Department.name) == name.lower(),
+        Department.id != department.id,
+    ).first()
+    if duplicate:
+        return jsonify({"message": "Department already exists"}), 409
+    previous_name = department.name
+    requested_head = data.get("head_faculty_id", department.head_faculty_id)
+    head_id = validate_department_head(requested_head, name, previous_name)
+    if head_id is False:
+        return jsonify({"message": "The selected faculty member must belong to this department"}), 400
+    if name != previous_name:
+        FacultyProfile.query.filter_by(department=previous_name).update(
+            {"department": name}, synchronize_session=False
+        )
+        User.query.filter_by(department=previous_name).update(
+            {"department": name}, synchronize_session=False
+        )
+        department.name = name
+    if "description" in data:
+        department.description = (data.get("description") or "").strip() or None
+    if "head_faculty_id" in data:
+        department.head_faculty_id = head_id
+    db.session.commit()
+    return jsonify(department_to_dict(department)), 200
+
+
+@admin.route("/departments/<int:department_id>", methods=["DELETE"])
+@role_required("admin")
+def delete_department(department_id):
+    department = db.session.get(Department, department_id)
+    if not department:
+        return jsonify({"message": "Department not found"}), 404
+    if FacultyProfile.query.filter_by(department=department.name).first() or User.query.filter_by(
+        department=department.name
+    ).first():
+        return jsonify({"message": "Reassign department faculty and HODs before deleting it"}), 409
+    db.session.delete(department)
+    db.session.commit()
+    return jsonify({"message": "Department deleted successfully"}), 200

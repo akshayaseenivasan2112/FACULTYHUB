@@ -46,6 +46,14 @@
             <input class="input" id="department" type="text" placeholder="e.g. Computer Science">
           </div>
           <div class="field full">
+            <label for="photo_url">Profile photo URL <span class="field-hint">(optional)</span></label>
+            <input class="input" id="photo_url" type="url" autocomplete="url" placeholder="https://…">
+          </div>
+          <div class="field full">
+            <label for="specialization">Specialization</label>
+            <input class="input" id="specialization" type="text" placeholder="e.g. Artificial intelligence">
+          </div>
+          <div class="field full">
             <label for="qualifications">Qualifications</label>
             <textarea class="input" id="qualifications"></textarea>
           </div>
@@ -57,6 +65,18 @@
             <label for="subjects_handled">Subjects handled</label>
             <textarea class="input" id="subjects_handled"></textarea>
           </div>
+          <div class="field full">
+            <label for="skills">Skills</label>
+            <textarea class="input" id="skills" placeholder="Separate skills with commas"></textarea>
+          </div>
+          <div class="field">
+            <label for="certifications">Certifications</label>
+            <textarea class="input" id="certifications" placeholder="Separate certifications with semicolons"></textarea>
+          </div>
+          <div class="field">
+            <label for="memberships">Professional memberships</label>
+            <textarea class="input" id="memberships" placeholder="Separate memberships with semicolons"></textarea>
+          </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-primary" id="saveBtn" type="submit">Save profile</button>
@@ -67,6 +87,6 @@
   </main>
 </div>
 <script src="js/api.js"></script>
-<script src="js/profile.js"></script>
+<script src="js/js/profile.js"></script>
 </body>
 </html>

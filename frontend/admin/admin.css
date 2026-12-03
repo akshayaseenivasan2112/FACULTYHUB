@@ -1,7 +1,7 @@
 /* FacultyHub admin styles */
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f9; color: #222; }
-nav { background: #1f3a5f; padding: 12px 20px; display: flex; gap: 16px; align-items: center; }
+nav { background: #1f3a5f; padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 nav a { color: #fff; text-decoration: none; font-weight: bold; }
 nav a:hover { text-decoration: underline; }
 nav .spacer { flex: 1; }
@@ -32,6 +32,7 @@ th { background: #eef2f8; }
 .form-box { max-width: 420px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
 .form-box label { display: block; margin-top: 12px; font-weight: bold; }
 .form-box input, .form-box select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #c8d0dc; border-radius: 4px; }
+.form-box textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #c8d0dc; border-radius: 4px; font: inherit; resize: vertical; }
 .form-box button { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 4px; background: #2f6fed; color: #fff; cursor: pointer; }
 .report-controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .report-controls select { padding: 8px; border: 1px solid #c8d0dc; border-radius: 4px; min-width: 220px; }
@@ -40,6 +41,12 @@ th { background: #eef2f8; }
 .report-section ul { padding-left: 20px; }
 .report-section li { margin-bottom: 6px; }
 .report-meta p { margin: 4px 0; }
+.activity-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; margin: 0; border-bottom: 1px solid #e5e9f0; }
+.activity-row:last-child { border-bottom: 0; }
+.activity-row a { color: #1f3a5f; font-weight: 600; }
+.activity-row span { color: #586574; text-align: right; }
+.table-wrap { overflow-x: auto; margin-top: 18px; border-radius: 8px; }
+.row-actions { display: flex; gap: 8px; }
 
 @media print {
   nav, .no-print { display: none !important; }
@@ -49,4 +56,12 @@ th { background: #eef2f8; }
   .report-section { page-break-inside: avoid; }
   h1, h2 { page-break-after: avoid; }
   li { page-break-inside: avoid; }
+}
+@media (max-width: 700px) {
+  nav { gap: 10px; padding: 12px; }
+  nav .spacer { display: none; }
+  main { margin: 16px auto; }
+  .bar-label { width: 38%; }
+  .activity-row { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .activity-row span { text-align: left; }
 }

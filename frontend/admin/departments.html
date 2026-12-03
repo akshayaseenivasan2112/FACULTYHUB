@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage departments - FacultyHub Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="faculty.html">Faculty</a>
+    <a href="departments.html">Manage departments</a>
+    <a href="../directory.html">Directory</a>
+    <a href="../departments.html">Department directory</a>
+    <a href="../research.html">Research</a>
+    <a href="users.html" id="usersLink">Users</a>
+    <a href="report.html">Report</a>
+    <span class="spacer"></span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+  <main>
+    <h1>Manage departments</h1>
+    <p>Maintain department names, descriptions, and faculty leadership.</p>
+    <div id="message"></div>
+    <form class="form-box" id="departmentForm">
+      <label for="departmentName">Department name</label>
+      <input type="text" id="departmentName" maxlength="100" required>
+      <label for="departmentDescription">Description</label>
+      <textarea id="departmentDescription" rows="3"></textarea>
+      <label for="departmentHead">Department head</label>
+      <select id="departmentHead"><option value="">Not assigned</option></select>
+      <div>
+        <button type="submit" id="saveDepartment">Add department</button>
+        <button type="button" id="cancelEdit" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Department</th><th>Faculty</th><th>Head</th><th>Actions</th></tr></thead>
+        <tbody id="departmentRows"><tr><td colspan="4">Loading departments…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="common.js"></script>
+  <script src="departments.js"></script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 (async function () {
-  const FIELDS = ["full_name", "designation", "department", "qualifications", "research_interests", "subjects_handled"];
+  const FIELDS = [
+    "full_name", "designation", "department", "photo_url", "specialization",
+    "qualifications", "research_interests", "subjects_handled", "skills",
+    "certifications", "memberships"
+  ];
   const form = document.getElementById("profileForm");
   const saveBtn = document.getElementById("saveBtn");
   let exists = false; // false = create (POST), true = edit (PUT)
