@@ -2,7 +2,7 @@
   const FIELDS = [
     "full_name", "designation", "department", "photo_url", "specialization",
     "qualifications", "research_interests", "subjects_handled", "skills",
-    "certifications", "memberships"
+    "certifications", "memberships", "professional_activities"
   ];
   const form = document.getElementById("profileForm");
   const saveBtn = document.getElementById("saveBtn");
@@ -20,6 +20,8 @@
   initShell(user, "profile", "My profile");
 
   function fillForm(p) {
+    document.getElementById("publicationStatus").textContent = p.is_verified
+      ? "Published" : "Verification pending. Your profile will appear in the directory after approval.";
     FIELDS.forEach((f) => { document.getElementById(f).value = p[f] || ""; });
   }
 

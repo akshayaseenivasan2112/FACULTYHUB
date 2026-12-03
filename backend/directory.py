@@ -1,3 +1,7 @@
+from collections import defaultdict
+import math
+
+from backend.expertise import rank
 from flask import Blueprint, jsonify, request, session
 from sqlalchemy import false, func
 
@@ -18,7 +22,7 @@ directory = Blueprint("directory", __name__)
 
 
 def _scope(query):
-    user = db.session.get(User, session["user_id"])
+    user = db.session.get(User, session["user_id"]) if session.get("user_id") else None
     if user and user.role == "hod":
         if not user.department:
             return query.filter(false())
@@ -73,10 +77,11 @@ def _profile_summary(profile, user, years, institutions=None):
     return {
         "id": profile.id,
         "faculty_id": profile.faculty_id or "FH-{:04d}".format(profile.id),
-        "user_id": profile.user_id,
         "full_name": profile.full_name,
         "email": user.email if user else "",
         "photo_url": profile.photo_url,
+        "source_url": profile.source_url,
+        "professional_activities": profile.professional_activities,
         "designation": profile.designation,
         "department": profile.department,
         "qualifications": profile.qualifications,
@@ -95,8 +100,30 @@ def _profile_summary(profile, user, years, institutions=None):
     }
 
 
-def _profiles():
+def _profiles(public=False):
+    if public or session.get("role") not in ("admin", "hod"):
+        return FacultyProfile.query.filter(
+            FacultyProfile.is_verified.is_(True) | FacultyProfile.is_source_listed.is_(True),
+            FacultyProfile.is_demo.is_(False),
+        )
     return _scope(FacultyProfile.query)
+
+
+def _rank_profiles(profiles, query):
+    ids = [profile.id for profile in profiles]
+    related = defaultdict(list)
+    sources = [(TeachingExperience, TeachingExperience.subject, "Teaching", 13),
+               (Publication, Publication.title, "Publication", 5),
+               (Project, Project.title, "Project", 6)]
+    for model, column, label, weight in sources:
+        for profile_id, value in db.session.query(model.faculty_id, column).filter(model.faculty_id.in_(ids)):
+            related[profile_id].append((label, weight, value))
+    def evidence(profile):
+        return [("Name", 17, profile.full_name), ("Research interests", 15, profile.research_interests),
+                ("Subjects handled", 13, profile.subjects_handled), ("Specialization", 12, profile.specialization),
+                ("Department", 4, profile.department), ("Qualifications", 3, profile.qualifications),
+                ("Designation", 3, profile.designation), *related[profile.id]]
+    return rank(profiles, query, evidence)
 
 
 def _department_records():
@@ -112,18 +139,25 @@ def _department_records():
 @directory.route("/faculty", methods=["GET"])
 @login_required
 def list_faculty():
-    query = _profiles().order_by(FacultyProfile.full_name.asc())
-    search = (request.args.get("q") or "").strip()
+    return _list_faculty()
+
+
+@directory.get("/public/faculty")
+def public_faculty():
+    return _list_faculty(public=True)
+
+
+def _list_faculty(public=False):
+    query = _profiles(public).order_by(FacultyProfile.full_name.asc())
+    search = (request.args.get("q") or "").strip()[:160]
     department = (request.args.get("department") or "").strip()
     designation = (request.args.get("designation") or "").strip()
-    if search:
-        query = query.filter(FacultyProfile.full_name.ilike("%{}%".format(search)))
     if department:
         query = query.filter(FacultyProfile.department == department)
     if designation:
         query = query.filter(FacultyProfile.designation == designation)
 
-    profiles = query.limit(500).all()
+    profiles = query.all()
     ids = [profile.id for profile in profiles]
     years = _experience_map(ids)
     institutions = _institutions_map(ids)
@@ -132,32 +166,39 @@ def list_faculty():
         maximum = float(request.args.get("max_years", 1000))
     except ValueError:
         return jsonify({"message": "Experience filters must be numeric"}), 400
+    if not math.isfinite(minimum) or not math.isfinite(maximum) or minimum < 0 or minimum > maximum:
+        return jsonify({"message": "Invalid experience range"}), 400
     profiles = [
         profile for profile in profiles
         if minimum <= years.get(profile.id, 0) <= maximum
     ]
-    users = {
-        user.id: user
-        for user in User.query.filter(User.id.in_([p.user_id for p in profiles])).all()
-    } if profiles else {}
+    matches = _rank_profiles(profiles, search) if search else [(profile, "") for profile in profiles]
+    users = {} if public else {
+        user.id: user for user in User.query.filter(User.id.in_([profile.user_id for profile, _ in matches]))
+    }
     return jsonify([
-        _profile_summary(
-            profile,
-            users.get(profile.user_id),
-            years.get(profile.id, 0),
-            institutions,
-        )
-        for profile in profiles
+        {**_profile_summary(profile, users.get(profile.user_id), years.get(profile.id, 0), institutions),
+         "matched_field": match}
+        for profile, match in matches[:500]
     ]), 200
 
 
 @directory.route("/faculty/<int:profile_id>", methods=["GET"])
 @login_required
 def faculty_detail(profile_id):
-    profile = _profiles().filter_by(id=profile_id).first()
+    return _faculty_detail(profile_id)
+
+
+@directory.get("/public/faculty/<int:profile_id>")
+def public_faculty_detail(profile_id):
+    return _faculty_detail(profile_id, public=True)
+
+
+def _faculty_detail(profile_id, public=False):
+    profile = _profiles(public).filter_by(id=profile_id).first()
     if not profile:
         return jsonify({"message": "Faculty profile not found"}), 404
-    user = db.session.get(User, profile.user_id)
+    user = None if public else db.session.get(User, profile.user_id)
     result = _profile_summary(profile, user, _experience_map([profile.id]).get(profile.id, 0))
     result.update({
         "education": [

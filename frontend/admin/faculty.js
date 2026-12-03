@@ -37,6 +37,7 @@ function render() {
     if (department && item.department !== department) return false;
     if (status === "verified" && !item.is_verified) return false;
     if (status === "unverified" && item.is_verified) return false;
+    if (status === "review-due" && item.review_status !== "Review due") return false;
     return true;
   });
   const body = document.getElementById("rows");
@@ -58,28 +59,37 @@ function render() {
     const statusCell = document.createElement("td");
     const badge = document.createElement("span");
     badge.className = "badge " + (item.is_verified ? "yes" : "no");
-    badge.textContent = item.is_verified ? "Approved" : "Pending";
+    badge.textContent = item.review_status;
     statusCell.appendChild(badge);
     const actionCell = document.createElement("td");
     const button = document.createElement("button");
     button.className = "row-btn" + (item.is_verified ? " warn" : "");
-    button.textContent = item.is_verified ? "Reject" : "Approve";
+    button.textContent = item.is_verified ? "Unpublish" : "Verify and publish";
     button.addEventListener("click", () => toggleApproval(item));
-    actionCell.appendChild(button);
+    const review = document.createElement("a");
+    review.href = "report.html?id=" + encodeURIComponent(item.id);
+    review.textContent = "Review profile";
+    actionCell.append(review, document.createTextNode(" "), button);
+    if (item.is_verified) {
+      const reviewed = document.createElement("button");
+      reviewed.className = "row-btn";
+      reviewed.textContent = "Record review";
+      reviewed.addEventListener("click", () => toggleApproval(item, true));
+      actionCell.append(" ", reviewed);
+    }
     [idCell, nameCell, designationCell, departmentCell, statusCell, actionCell]
       .forEach((cell) => row.appendChild(cell));
     body.appendChild(row);
   });
 }
 
-async function toggleApproval(item) {
-  const nextValue = !item.is_verified;
+async function toggleApproval(item, nextValue = !item.is_verified) {
   try {
-    await api("/api/admin/faculty/" + item.id + "/verify", {
+    const result = await api("/api/admin/faculty/" + item.id + "/verify", {
       method: "PUT",
       body: JSON.stringify({ is_verified: nextValue })
     });
-    item.is_verified = nextValue;
+    Object.assign(item, result.profile);
     showMessage(item.full_name + (nextValue ? " approved." : " marked for review."), false);
     render();
   } catch (error) {

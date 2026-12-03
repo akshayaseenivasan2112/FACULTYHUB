@@ -45,7 +45,8 @@ function renderReport(p) {
     ["Qualifications", p.qualifications],
     ["Research interests", p.research_interests],
     ["Subjects handled", p.subjects_handled],
-    ["Status", p.is_verified ? "Verified" : "Unverified"]
+    ["Professional activities", p.professional_activities],
+    ["Status", p.review_status]
   ].forEach(pair => {
     const line = document.createElement("p");
     const label = document.createElement("strong");
@@ -54,6 +55,12 @@ function renderReport(p) {
     line.appendChild(document.createTextNode(pair[1] || "-"));
     top.appendChild(line);
   });
+  if (/^https:\/\//i.test(p.source_url || "")) {
+    const source = document.createElement("a");
+    source.href = p.source_url;
+    source.textContent = "Official SNU Chennai profile";
+    top.appendChild(source);
+  }
   box.appendChild(top);
 
   addSection(box, "Education", p.education);
@@ -89,7 +96,9 @@ async function start() {
       select.appendChild(option);
     });
     select.addEventListener("change", () => loadProfile(select.value));
-    if (list.length > 0) loadProfile(list[0].id);
+    const requested = new URLSearchParams(window.location.search).get("id");
+    if (list.some((item) => String(item.id) === requested)) select.value = requested;
+    if (list.length > 0) loadProfile(select.value);
   } catch (e) {
     showMessage(e.message, true);
   }

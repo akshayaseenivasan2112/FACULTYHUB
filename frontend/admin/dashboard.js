@@ -37,7 +37,7 @@ async function loadDashboard() {
       const row = document.createElement("p");
       row.className = "activity-row";
       const link = document.createElement("a");
-      link.href = "../faculty-detail.html?id=" + encodeURIComponent(item.id);
+      link.href = "../faculty-detail.html?internal=1&id=" + encodeURIComponent(item.id);
       link.textContent = item.full_name;
       const detail = document.createElement("span");
       detail.textContent = item.activity + " · " + (item.department || "Department not set");
@@ -54,7 +54,7 @@ async function loadDashboard() {
       const row = document.createElement("p");
       row.className = "activity-row";
       const link = document.createElement("a");
-      link.href = "../faculty-detail.html?id=" + encodeURIComponent(item.id);
+      link.href = "../faculty-detail.html?internal=1&id=" + encodeURIComponent(item.id);
       link.textContent = item.full_name;
       const detail = document.createElement("span");
       const timestamp = item.updated_at || item.created_at;

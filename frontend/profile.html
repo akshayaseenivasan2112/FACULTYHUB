@@ -30,6 +30,7 @@
     <div id="loading" class="loading-box"><span class="spinner"></span>Loading your profile…</div>
     <section class="card hidden" id="formCard" style="max-width:760px">
       <div id="formAlert" class="alert hidden" role="alert"></div>
+      <p id="publicationStatus" role="status"></p>
       <form id="profileForm" novalidate>
         <div class="form-grid">
           <div class="field full">
@@ -76,6 +77,8 @@
           <div class="field">
             <label for="memberships">Professional memberships</label>
             <textarea class="input" id="memberships" placeholder="Separate memberships with semicolons"></textarea>
+            <label for="professional_activities">Professional activities</label>
+            <textarea class="input" id="professional_activities" placeholder="Enter one activity per line"></textarea>
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">

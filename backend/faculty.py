@@ -17,6 +17,7 @@ FIELDS = [
     "skills",
     "certifications",
     "memberships",
+    "professional_activities",
 ]
 
 
@@ -26,6 +27,7 @@ def profile_to_dict(p):
         "faculty_id": p.faculty_id or "FH-{:04d}".format(p.id),
         "user_id": p.user_id,
         "is_demo": bool(p.is_demo),
+        "is_verified": bool(p.is_verified),
     }
     for field in FIELDS:
         result[field] = getattr(p, field)
@@ -45,7 +47,7 @@ def create_profile():
 
     data = request.get_json()
 
-    if not data or not data.get("full_name"):
+    if not isinstance(data, dict) or not isinstance(data.get("full_name"), str) or not data["full_name"].strip():
         return jsonify({"message": "Full name is required"}), 400
 
     profile = FacultyProfile(
@@ -91,6 +93,10 @@ def update_profile():
 
     for field in FIELDS:
         if field in data:
+            if field == "full_name" and (not isinstance(data[field], str) or not data[field].strip()):
+                return jsonify({"message": "Full name is required"}), 400
+            if data[field] != getattr(profile, field):
+                profile.is_verified = False
             setattr(profile, field, data[field])
     if "department" in data:
         ensure_department(profile.department)

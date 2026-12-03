@@ -235,3 +235,9 @@ tr:last-child td{border-bottom:0}
   .publication-year{height:54px;font-size:1rem}
   .department-members li{align-items:flex-start;flex-direction:column;gap:1px}
 }
+
+.public-header { height: auto; min-height: 70px; padding-block: 12px; flex-wrap: wrap; }
+.public-header nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.campus-wordmark { padding: 5px; background: white; border-radius: 4px; }
+img.profile-avatar { object-fit: cover; }
+@media print { .public-header, .back-link, #printProfile { display: none !important; } }
