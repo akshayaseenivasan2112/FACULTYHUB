@@ -10,6 +10,9 @@ async function loadFaculty() {
     }
     faculty = await api("/api/admin/faculty");
     fillDepartmentFilter();
+    if (new URLSearchParams(location.search).get("status") === "pending") {
+      document.getElementById("statusFilter").value = "unverified";
+    }
     render();
   } catch (error) {
     showMessage(error.message, true);
@@ -36,7 +39,7 @@ function render() {
     if (text && !(item.full_name || "").toLowerCase().includes(text)) return false;
     if (department && item.department !== department) return false;
     if (status === "verified" && !item.is_verified) return false;
-    if (status === "unverified" && item.is_verified) return false;
+    if (status === "unverified" && item.review_status !== "Verification pending") return false;
     if (status === "review-due" && item.review_status !== "Review due") return false;
     return true;
   });

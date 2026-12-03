@@ -9,15 +9,21 @@
 <link rel="stylesheet" href="css/style.css">
 <title>Create account – FacultyHub</title>
 </head>
-<body>
-<main class="auth">
-  <section class="auth-brand">
-    <div class="brand-row"><span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>FacultyHub</div>
-    <div>
-      <h1>Your academic record, always current.</h1>
-      <p>Keep your profile, publications, projects, education, teaching experience and achievements in one place.</p>
-    </div>
-    <p>Smart Faculty Profile Maintenance System</p>
+<body class="enrollment">
+<header class="enrollment-header">
+  <a href="directory.html"><img src="snu-chennai-logo.png" width="185" alt="Shiv Nadar University Chennai"></a>
+  <nav aria-label="FacultyHub"><a href="directory.html">Faculty directory</a><a href="index.html">Sign in</a></nav>
+</header>
+<main class="auth enrollment-main">
+  <section class="enrollment-intro" aria-labelledby="registration-title">
+    <p class="eyebrow">FacultyHub</p>
+    <h1 id="registration-title">Faculty registration</h1>
+    <p>Create an account to maintain your academic profile in the SNU Chennai faculty directory.</p>
+    <ol>
+      <li><strong>Create an account</strong><span>Use your work email and choose a password.</span></li>
+      <li><strong>Complete your profile</strong><span>Add qualifications, teaching, research, and achievements.</span></li>
+      <li><strong>Submit for review</strong><span>An administrator reviews your profile before publication.</span></li>
+    </ol>
   </section>
   <section class="auth-panel">
     <div class="auth-card">
@@ -32,7 +38,7 @@
         </div>
         <div class="field">
           <label for="email">Email</label>
-          <input class="input" id="email" type="email" autocomplete="email" placeholder="name@college.edu">
+          <input class="input" id="email" type="email" autocomplete="email" placeholder="name@snuchennai.edu.in">
           <p class="field-error" id="emailError"></p>
         </div>
         <div class="field">

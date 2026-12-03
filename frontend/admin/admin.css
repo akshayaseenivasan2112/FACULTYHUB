@@ -65,3 +65,11 @@ th { background: #eef2f8; }
   .activity-row { align-items: flex-start; flex-direction: column; gap: 3px; }
   .activity-row span { text-align: left; }
 }
+.review-page nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.review-brand img { display: block; padding: 4px; background: white; border-radius: 4px; height: auto; }
+.review-actions:not([hidden]) { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; padding: 14px; background: #eaf2fa; border: 1px solid #cbdbea; border-radius: 8px; }
+.review-actions strong { margin-right: auto; }
+.review-actions button { border: 1px solid #245481; border-radius: 6px; background: white; color: #123960; padding: 8px 13px; cursor: pointer; font: inherit; }
+.review-actions #publishBtn { background: #174c7e; color: white; }
+.review-page .report-meta p { white-space: pre-line; }
+@media print { .review-actions { display: none !important; } }

@@ -36,3 +36,8 @@ Open `/app/directory.html` to browse verified profiles without signing in. Searc
 Run `python -m backend.import_snu` once from the repository root to load the bundled snapshot of 139 linked [SNU Chennai profiles](https://www.snuchennai.edu.in/faculty/). The importer can be rerun without duplicating source URLs. Imported records begin as pending, and their placeholder accounts cannot sign in. Verify profiles against their official source before approval. Missing information and inconsistencies in source pages require manual review. For a search demo, verify the records for Sakali Raghavendra Kumar and Sree Hari Veeramachaneni, then search for Computer Architecture.
 
 Use **Faculty → Review due** to find records last reviewed at least 180 days ago. **Record review** resets the timer. Use **Report** for a printable profile or a roster CSV scoped to the signed-in administrator or HOD. For a hosted deployment, configure a strong stable `SECRET_KEY` and persistent SQLite storage.
+
+## Local faculty and administrator demo
+
+Run `python -m backend.demo` and open `http://127.0.0.1:5052/app/index.html`.
+This demo uses a separate `facultyhub_demo.db` and listens on your own computer. Choose **Try faculty demo** to edit the sample profile, or **Try administrator demo** to open the pending queue. Select **Review profile** to view academic details, then **Verify and publish** or **Mark for review**. Sign out between roles. Normal FacultyHub sign-in continues to require an existing email and password.
