@@ -52,7 +52,7 @@
       const fallback = avatarData(item.full_name);
       const img = /^https:\/\//i.test(item.photo_url || "") ? esc(item.photo_url) : fallback;
       return '<article class="faculty-card">' +
-        '<div class="faculty-card-photo"><img src="' + img + '" data-fallback="' + fallback + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.fallback"></div>' +
+        '<div class="faculty-card-photo"><img src="' + img + '" data-fallback="' + fallback + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback"></div>' +
         '<div class="faculty-card-body"><p class="faculty-id">' + esc(item.faculty_id) + (item.is_demo ? ' <span class="demo-badge">Demo</span>' : "") + "</p>" +
         '<h2>' + esc(item.full_name) + '</h2><p class="faculty-title">' + esc(item.designation || "Faculty member") + "</p>" +
         '<p class="faculty-dept">' + esc(item.department || "Department not listed") + "</p>" +
