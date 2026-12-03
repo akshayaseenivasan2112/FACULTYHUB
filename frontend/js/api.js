@@ -148,6 +148,9 @@ const ICONS = {
   education: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
   teaching: '<rect x="3" y="3" width="18" height="12" rx="1"/><path d="M8 21l4-6 4 6"/>',
   achievements: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/>',
+  directory: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6M11 8v6"/>',
+  departments: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-3h4v3"/>',
+  research: '<path d="M6 3h12v18l-6-4-6 4z"/><path d="M9 8h6M9 12h6"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
   menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'
 };
@@ -158,6 +161,9 @@ function icon(name) {
 
 const NAV = [
   { key: "dashboard", label: "Dashboard", href: "dashboard.html" },
+  { key: "directory", label: "Faculty directory", href: "directory.html" },
+  { key: "departments", label: "Departments", href: "departments.html" },
+  { key: "research", label: "Research & publications", href: "research.html" },
   { key: "profile", label: "My profile", href: "profile.html" },
   { key: "publications", label: "Publications", href: "publications.html" },
   { key: "projects", label: "Projects", href: "projects.html" },

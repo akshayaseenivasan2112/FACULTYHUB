@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Faculty directory – FacultyHub</title>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside><div class="scrim hidden" id="scrim"></div>
+<div class="main">
+  <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><h2 id="pageTitle">Faculty directory</h2><div class="user-chip"><span class="avatar" id="userAvatar">?</span><div class="user-meta"><strong id="userName">…</strong><span id="userRole"></span></div></div><button class="btn btn-secondary btn-sm" id="logoutBtn">Log out</button></header>
+  <main class="content">
+    <div class="page-head"><p class="eyebrow">PEOPLE & EXPERTISE</p><h1>Faculty directory</h1><p>Find colleagues, explore their expertise, and connect with academic departments.</p></div>
+    <section class="directory-tools card" aria-label="Search faculty">
+      <label class="search-field"><span class="sr-only">Search faculty by name</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="facultySearch" type="search" placeholder="Search faculty by name…" autocomplete="off"></label>
+      <button class="btn btn-secondary" id="clearSearch" type="button">Clear</button>
+      <label class="filter-field"><span>Department</span><select class="input" id="departmentFilter"><option value="">All departments</option></select></label>
+      <label class="filter-field"><span>Designation</span><select class="input" id="designationFilter"><option value="">All designations</option></select></label>
+      <label class="filter-field"><span>Experience</span><select class="input" id="yearsFilter"><option value="">Any experience</option><option value="0-4">0–4 years</option><option value="5-9">5–9 years</option><option value="10-19">10–19 years</option><option value="20-1000">20+ years</option></select></label>
+      <button class="btn btn-secondary reset-filters" id="resetFilters" type="button">Reset filters</button>
+    </section>
+    <div class="directory-result-head"><span id="resultCount" aria-live="polite">Loading faculty…</span></div>
+    <div id="directoryStatus" role="status"></div>
+    <section class="faculty-grid" id="facultyGrid" aria-live="polite"></section>
+  </main>
+</div>
+<script src="js/api.js"></script><script src="js/directory.js"></script>
+</body>
+</html>

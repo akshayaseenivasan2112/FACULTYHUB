@@ -1,4 +1,6 @@
 
+from datetime import datetime
+
 from backend.extensions import db
 
 
@@ -8,6 +10,7 @@ class User(db.Model):
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False)
+    department = db.Column(db.String(100))
 
 
 class FacultyProfile(db.Model):
@@ -27,6 +30,24 @@ class FacultyProfile(db.Model):
     research_interests = db.Column(db.Text)
     subjects_handled = db.Column(db.Text)
     is_verified = db.Column(db.Boolean, default=False)
+    faculty_id = db.Column(db.String(30), unique=True)
+    photo_url = db.Column(db.String(500))
+    specialization = db.Column(db.String(200))
+    skills = db.Column(db.Text)
+    certifications = db.Column(db.Text)
+    memberships = db.Column(db.Text)
+    is_demo = db.Column(db.Boolean, nullable=False, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class Department(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), unique=True, nullable=False)
+    description = db.Column(db.Text)
+    head_faculty_id = db.Column(db.Integer, db.ForeignKey("faculty_profile.id"))
+
+
 class Publication(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 

@@ -9,6 +9,10 @@
   <nav>
     <a href="dashboard.html">Dashboard</a>
     <a href="faculty.html">Faculty</a>
+    <a href="departments.html" id="manageDepartmentsLink">Manage departments</a>
+    <a href="../directory.html">Directory</a>
+    <a href="../departments.html">Departments</a>
+    <a href="../research.html">Research</a>
     <a href="users.html" id="usersLink">Users</a>
     <a href="report.html">Report</a>
     <span class="spacer"></span>
@@ -32,6 +36,9 @@
         <option value="hod">HOD</option>
         <option value="admin">Admin</option>
       </select>
+
+      <label for="department">Department (required for HOD)</label>
+      <input type="text" id="department" autocomplete="organization">
 
       <button id="createBtn">Create account</button>
     </div>

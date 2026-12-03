@@ -1,30 +1,3 @@
-// Set to false once Akshaya's backend is serving /app/ and you are logged in
-const USE_MOCK = true;
-
-const MOCK_LIST = [
-  { id: 1, full_name: "Dr. A", department: "CSE" },
-  { id: 2, full_name: "Dr. B", department: "CSE" }
-];
-
-const MOCK_PROFILES = {
-  1: {
-    id: 1, user_id: 11, full_name: "Dr. A", designation: "Professor", department: "CSE",
-    qualifications: "Ph.D. Computer Science", research_interests: "Machine Learning, IoT",
-    subjects_handled: "Data Structures, AI", is_verified: true,
-    publications: [{ title: "Smart Campus using IoT", journal: "IJCA", year: 2023 }],
-    projects: [{ title: "Attendance System", year: 2022 }],
-    education: [{ degree: "Ph.D.", institution: "Anna University", year: 2015 }],
-    teaching_experience: [{ institution: "ABC College", role: "Professor", years: "2015-2024" }],
-    achievements: [{ title: "Best Teacher Award", year: 2021 }]
-  },
-  2: {
-    id: 2, user_id: 12, full_name: "Dr. B", designation: "Assistant Professor", department: "CSE",
-    qualifications: "M.E. Computer Science", research_interests: "Networks",
-    subjects_handled: "Computer Networks", is_verified: false,
-    publications: [], projects: [], education: [], teaching_experience: [], achievements: []
-  }
-};
-
 // Turn one item (an object) into a line of text, skipping id fields
 function itemText(item) {
   if (typeof item === "string") return item;
@@ -92,12 +65,7 @@ function renderReport(p) {
 
 async function loadProfile(id) {
   try {
-    let profile;
-    if (USE_MOCK) {
-      profile = MOCK_PROFILES[id];
-    } else {
-      profile = await api("/api/admin/faculty/" + id);
-    }
+    const profile = await api("/api/admin/faculty/" + id);
     renderReport(profile);
   } catch (e) {
     showMessage(e.message, true);
@@ -106,17 +74,13 @@ async function loadProfile(id) {
 
 async function start() {
   try {
-    let list;
-    if (USE_MOCK) {
-      list = MOCK_LIST;
-    } else {
-      const user = await requireAdminUser();
-      if (!user) return;
-      if (user.role !== "admin") {
-        document.getElementById("usersLink").style.display = "none";
-      }
-      list = await api("/api/admin/faculty");
+    const user = await requireAdminUser();
+    if (!user) return;
+    if (user.role !== "admin") {
+      document.getElementById("usersLink").style.display = "none";
+      document.getElementById("manageDepartmentsLink").style.display = "none";
     }
+    const list = await api("/api/admin/faculty");
     const select = document.getElementById("facultySelect");
     list.forEach(f => {
       const option = document.createElement("option");
