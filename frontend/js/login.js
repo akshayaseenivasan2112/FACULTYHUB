@@ -14,6 +14,25 @@
     e.target.textContent = show ? "Hide" : "Show";
   });
 
+  const demoAccess = document.getElementById("demoAccess");
+  api.get("/api/auth/demo").then(({ enabled }) => {
+    demoAccess.hidden = !enabled;
+  }).catch(() => { demoAccess.hidden = true; });
+  const demoButtons = [...demoAccess.querySelectorAll("[data-demo-role]")];
+  demoButtons.forEach((button) => {
+    button.addEventListener("click", async () => {
+      demoButtons.forEach((item) => { item.disabled = true; });
+      showAlert("formAlert", "");
+      try {
+        const { role } = await api.post("/api/auth/demo", { role: button.dataset.demoRole });
+        window.location.href = role === "admin" ? "admin/faculty.html?status=pending" : "profile.html";
+      } catch (err) {
+        showAlert("formAlert", err.message);
+        demoButtons.forEach((item) => { item.disabled = false; });
+      }
+    });
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = document.getElementById("email").value.trim();

@@ -241,3 +241,24 @@ tr:last-child td{border-bottom:0}
 .campus-wordmark { padding: 5px; background: white; border-radius: 4px; }
 img.profile-avatar { object-fit: cover; }
 @media print { .public-header, .back-link, #printProfile { display: none !important; } }
+
+.enrollment { background: #f0f4f8; min-height: 100vh; }
+.enrollment-header { min-height: 76px; padding: 16px max(20px, calc((100% - 1180px) / 2)); background: #fff; border-bottom: 1px solid #d9e3ed; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.enrollment-header img { display: block; height: auto; }
+.enrollment-header nav, .demo-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.enrollment-header nav a { font-weight: 600; }
+.enrollment-main { max-width: 1180px; min-height: unset; margin: 36px auto; padding: 0 20px; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; }
+.enrollment-intro { background: #133353; color: white; padding: clamp(22px, 4vw, 52px); border-radius: 14px 0 0 14px; }
+.enrollment-intro .eyebrow { color: #b8deff; }
+.enrollment-intro h1 { margin: 8px 0 12px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; }
+.enrollment-intro ol { padding-left: 20px; margin-top: 28px; }
+.enrollment-intro li { padding: 8px 0 8px 6px; }
+.enrollment-intro li span { display: block; color: #d7e7f5; }
+.enrollment-main .auth-panel { background: #fff; border: 1px solid #d9e3ed; border-radius: 0 14px 14px 0; }
+.demo-access { margin-top: 22px; border-top: 1px solid #d9e3ed; padding-top: 14px; }
+.demo-access h3, .demo-access p { margin: 0 0 8px; }
+@media(max-width: 760px) {
+  .enrollment-main { display: grid; grid-template-columns: 1fr; margin-top: 18px; }
+  .enrollment-intro { border-radius: 14px 14px 0 0; }
+  .enrollment-main .auth-panel { border-radius: 0 0 14px 14px; }
+}

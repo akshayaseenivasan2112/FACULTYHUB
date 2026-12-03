@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Faculty Report - FacultyHub Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review faculty profile - FacultyHub</title>
   <link rel="stylesheet" href="admin.css">
 </head>
-<body>
+<body class="review-page">
   <nav>
+    <a class="review-brand" href="dashboard.html"><img src="../snu-chennai-logo.png" width="154" alt="Shiv Nadar University Chennai"></a>
     <a href="dashboard.html">Dashboard</a>
     <a href="faculty.html">Faculty</a>
     <a href="departments.html" id="manageDepartmentsLink">Manage departments</a>
@@ -20,13 +22,19 @@
   </nav>
   <main>
     <div class="no-print">
-      <h1>Faculty report</h1>
+      <h1>Faculty review</h1>
+      <p>Review the academic details below before changing the profile’s publication status.</p>
       <div id="message"></div>
       <div class="report-controls">
         <a href="/api/admin/faculty/report.csv">Download faculty CSV</a>
-        <select id="facultySelect"></select>
+        <label for="facultySelect">Faculty member</label><select id="facultySelect"></select>
         <button id="printBtn">Print / Save as PDF</button>
       </div>
+    </div>
+    <div class="review-actions no-print" id="reviewActions" hidden>
+      <strong id="reviewStatus"></strong>
+      <button id="publishBtn" type="button">Verify and publish</button>
+      <button id="pendingBtn" type="button">Mark for review</button>
     </div>
     <div id="report"></div>
   </main>

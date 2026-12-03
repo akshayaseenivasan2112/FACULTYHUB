@@ -30,7 +30,15 @@ function addSection(parent, title, items) {
   parent.appendChild(section);
 }
 
+let activeProfile = null;
+let latestLoad = 0;
+
 function renderReport(p) {
+  activeProfile = p;
+  document.getElementById("reviewActions").hidden = false;
+  document.getElementById("reviewStatus").textContent = p.review_status;
+  document.getElementById("publishBtn").textContent = p.is_verified ? "Record review" : "Verify and publish";
+  document.getElementById("pendingBtn").hidden = !p.is_verified && !p.is_source_listed;
   const box = document.getElementById("report");
   box.innerHTML = "";
 
@@ -71,11 +79,15 @@ function renderReport(p) {
 }
 
 async function loadProfile(id) {
+  const load = ++latestLoad;
+  document.getElementById("reviewActions").hidden = true;
+  document.getElementById("report").replaceChildren();
+  activeProfile = null;
   try {
     const profile = await api("/api/admin/faculty/" + id);
-    renderReport(profile);
+    if (load === latestLoad) renderReport(profile);
   } catch (e) {
-    showMessage(e.message, true);
+    if (load === latestLoad) showMessage(e.message, true);
   }
 }
 
@@ -104,5 +116,29 @@ async function start() {
   }
 }
 
+async function saveReview(verified) {
+  if (!activeProfile) return;
+  const id = activeProfile.id;
+  const selector = document.getElementById("facultySelect");
+  const buttons = document.querySelectorAll("#reviewActions button");
+  selector.disabled = true;
+  buttons.forEach((button) => { button.disabled = true; });
+  try {
+    const result = await api("/api/admin/faculty/" + id + "/verify", {
+      method: "PUT",
+      body: JSON.stringify({ is_verified: verified })
+    });
+    renderReport({ ...activeProfile, ...result.profile });
+    showMessage(verified ? "Review recorded. Profile is public." : "Profile returned to the review queue.", false);
+  } catch (error) {
+    showMessage(error.message, true);
+  } finally {
+    selector.disabled = false;
+    buttons.forEach((button) => { button.disabled = false; });
+  }
+}
+
+document.getElementById("publishBtn").addEventListener("click", () => saveReview(true));
+document.getElementById("pendingBtn").addEventListener("click", () => saveReview(false));
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 start();

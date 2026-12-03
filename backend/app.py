@@ -16,7 +16,12 @@ from backend.teaching import teaching
 
 app = Flask(__name__)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///facultyhub.db"
+app.config["LOCAL_DEMO"] = os.environ.get("FACULTYHUB_LOCAL_DEMO") == "1"
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    "sqlite:///facultyhub_demo.db" if app.config["LOCAL_DEMO"] else "sqlite:///facultyhub.db"
+)
+if app.config["LOCAL_DEMO"]:
+    app.config.update(SESSION_COOKIE_NAME="facultyhub_demo_session", TRUSTED_HOSTS=["127.0.0.1", "localhost"])
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or os.urandom(32)
 
